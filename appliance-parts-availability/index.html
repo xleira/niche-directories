@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Appliance makers&#x27; stated spare-part periods</title>
+<meta name="description" content="A source-only index of official appliance-maker statements about spare-part availability, with region and product scope kept visible. A stated period does not confirm that a specific part is in stock today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121110; --panel:#171614; --ink:#ece7de; --mut:#9d968c; --faint:#6d675f;
+  --line:#292723; --line-soft:#201e1b; --acc:#e0602a; --acc-dim:#a34a22;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#121110}
+a{color:inherit}
+header.site{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px clamp(20px,5vw,64px);border-bottom:1px solid var(--line-soft);
+  font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+}
+header.site .brand{text-decoration:none}
+header.site .brand b{color:var(--acc);font-weight:600}
+header.site nav a{color:var(--mut);text-decoration:none;letter-spacing:.14em}
+header.site nav a:hover{color:var(--ink)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+.hero{
+  display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(32px,6vw,96px);
+  align-items:center;padding:clamp(64px,10vh,120px) 0 clamp(48px,8vh,88px);
+}
+.hero.no-art{grid-template-columns:1fr;max-width:820px}
+.kicker{
+  font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;
+  color:var(--acc);margin-bottom:28px;display:flex;align-items:center;gap:14px;
+}
+.kicker::before{content:"";width:34px;height:1px;background:var(--acc)}
+h1{
+  font:400 clamp(44px,6.2vw,84px)/1.02 var(--serif);
+  letter-spacing:-.015em;font-variation-settings:"opsz" 144;
+}
+h1 em{font-style:normal;font-weight:300;color:var(--mut)}
+.lede{
+  margin-top:28px;max-width:52ch;color:var(--mut);
+  font-size:17px;line-height:1.65;
+}
+.lede b{color:var(--ink);font-weight:500}
+.hero-art{display:flex;justify-content:center}
+.hero-art svg{width:100%;max-width:420px;height:auto}
+.meta-strip{
+  display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.meta-strip div{
+  flex:1 1 200px;padding:22px 28px 22px 0;
+  font:600 11px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);
+}
+.meta-strip div + div{padding-left:28px;border-left:1px solid var(--line-soft)}
+.meta-strip span{display:block;margin-top:6px;font:500 20px/1.2 var(--serif);letter-spacing:0;text-transform:none;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:40px 0 8px}
+.chip{
+  background:none;border:1px solid var(--line);color:var(--mut);
+  font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  padding:10px 18px;border-radius:999px;cursor:pointer;
+  transition:color .15s ease-out,border-color .15s ease-out,background .15s ease-out,transform .1s ease-out;
+}
+.chip:hover{border-color:var(--faint);color:var(--ink)}
+.chip:active{transform:scale(.97)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.entries{list-style:none;padding:0}
+.entry{
+  display:grid;grid-template-columns:64px 1fr;gap:clamp(20px,4vw,56px);
+  padding:clamp(36px,5vh,56px) 0;border-bottom:1px solid var(--line-soft);
+}
+.entry:last-child{border-bottom:0}
+.entry .num{
+  font:400 clamp(20px,2.2vw,26px)/1 var(--serif);
+  color:var(--faint);padding-top:10px;font-variant-numeric:oldstyle-nums;
+}
+.entry h2{font:400 clamp(26px,3vw,38px)/1.1 var(--serif);letter-spacing:-.01em}
+.entry h2 a{text-decoration:none;border-bottom:1px solid transparent;transition:.2s}
+.entry h2 a:hover{border-bottom-color:var(--acc)}
+.entry .cov{
+  margin-top:10px;font:600 11px/1 var(--sans);letter-spacing:.16em;
+  text-transform:uppercase;color:var(--acc);
+}
+.entry .note{margin-top:16px;max-width:62ch;color:var(--mut);font-size:15.5px}
+.entry .meta{
+  margin-top:18px;font:500 12px/1.8 var(--sans);color:var(--faint);
+  display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;
+}
+.entry .meta .tag{letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+.entry .meta a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:.2s}
+.entry .meta a:hover{border-bottom-color:var(--acc);color:var(--acc)}
+.entry.hidden{display:none}
+.sections{border-top:1px solid var(--line);margin-top:24px}
+.sec{
+  display:grid;grid-template-columns:minmax(200px,.9fr) 1.6fr;
+  gap:clamp(24px,5vw,80px);padding:clamp(44px,7vh,72px) 0;
+  border-bottom:1px solid var(--line-soft);
+}
+.sec:last-child{border-bottom:0}
+.sec h3{font:400 clamp(24px,2.6vw,32px)/1.15 var(--serif);letter-spacing:-.01em}
+.sec .sec-k{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:16px}
+.sec p{color:var(--mut);font-size:15.5px;line-height:1.7;max-width:60ch}
+.sec ul{list-style:none;padding:0;display:grid;gap:22px}
+.sec li{padding-left:22px;border-left:1px solid var(--line);color:var(--mut);font-size:15.5px}
+.sec li b{color:var(--ink);font-weight:500}
+.sec li .src{display:block;margin-top:6px;font:600 11px/1.6 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.sec a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:.2s}
+.sec a:hover{border-bottom-color:var(--acc);color:var(--acc)}
+blockquote.quote{
+  font:300 clamp(18px,1.8vw,22px)/1.5 var(--serif);
+  color:var(--ink);border-left:1px solid var(--acc);padding-left:22px;
+}
+blockquote.quote .src{font:600 11px/1.6 var(--sans);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);display:block;margin-top:10px}
+footer{
+  padding:44px clamp(20px,5vw,64px) 56px;color:var(--faint);
+  font-size:13px;line-height:1.7;border-top:1px solid var(--line);
+}
+footer .wrap{padding:0;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:var(--mut);font-weight:500}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:52px}
+  .hero-art{order:-1;justify-content:flex-start}
+  .hero-art svg{max-width:260px}
+  .entry{grid-template-columns:1fr}
+  .entry .num{padding-top:0}
+  .sec{grid-template-columns:1fr;gap:20px}
+  .meta-strip div{flex:1 1 45%;padding-left:0}
+  .meta-strip div + div{border-left:0;padding-left:0}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../">Niche <b>//</b> Directories</a>
+  <nav><a href="../">All directories</a></nav>
+</header>
+<main class="wrap">
+  <section class="hero no-art">
+    <div>
+      <p class="kicker">Niche // Directories</p>
+      <h1>What appliance makers say about spare-part availability.</h1>
+      <p class="lede">A source-only index of official maker statements about spare-part timeframes. Region, product category and wording stay attached to each entry; these statements do not confirm that a specific part is in stock today or that a repair will be economical.</p>
+    </div>
+  </section>
+  <div class="meta-strip">
+    <div>Entries listed<span>6 maker statements</span></div>
+    <div>Proof standard<span>Official maker pages</span></div>
+    <div>Scope<span>Region and product vary</span></div>
+    <div>Last checked<span>Dec 29, 2026</span></div>
+  </div>
+  <ol class="entries">
+    <li class="entry">
+  <div class="num">01</div>
+  <div>
+    <h2><a href="https://www.bosch-home.com/us/en/c/category" rel="noopener noreferrer">Bosch Home Appliances</a></h2>
+    <p class="cov">Maker-stated availability period</p>
+    <p class="note">Bosch&#x27;s US store says original parts are available for up to 15 years for large appliances and up to 10 years for small appliances, as far as functionally relevant and storable.</p>
+    <p class="meta"><span class="tag">United States</span><span class="tag">Large and small appliances; functionally relevant and storable parts.</span><a href="https://www.bosch-home.com/us/en/c/category" rel="noopener noreferrer">Maker source ↗</a></p>
+  </div>
+</li><li class="entry">
+  <div class="num">02</div>
+  <div>
+    <h2><a href="https://www.gaggenau.com/us/products/spare_parts" rel="noopener noreferrer">Gaggenau</a></h2>
+    <p class="cov">Maker-stated availability period</p>
+    <p class="note">Gaggenau says original spare parts for large appliances are generally available for up to 15 years, as far as functionally relevant and storable.</p>
+    <p class="meta"><span class="tag">United States site</span><span class="tag">Large appliances; functionally relevant and storable parts.</span><a href="https://www.gaggenau.com/us/products/spare_parts" rel="noopener noreferrer">Maker source ↗</a></p>
+  </div>
+</li><li class="entry">
+  <div class="num">03</div>
+  <div>
+    <h2><a href="https://www.miele.com/en/cs/miele-service-2069" rel="noopener noreferrer">Miele</a></h2>
+    <p class="cov">Maker-stated availability period</p>
+    <p class="note">Miele&#x27;s worldwide service page says original spare parts are kept in stock for at least 15 years after the end of series production.</p>
+    <p class="meta"><span class="tag">Miele Service Worldwide page</span><span class="tag">Original spare parts after series production ends.</span><a href="https://www.miele.com/en/cs/miele-service-2069" rel="noopener noreferrer">Maker source ↗</a></p>
+  </div>
+</li><li class="entry">
+  <div class="num">04</div>
+  <div>
+    <h2><a href="https://www.subzero-wolf.com/owners/factory-certified" rel="noopener noreferrer">Sub-Zero, Wolf and Cove</a></h2>
+    <p class="cov">Maker-stated availability period</p>
+    <p class="note">The maker&#x27;s Factory Certified page says most parts remain available for at least 15 years and most parts ship within two days.</p>
+    <p class="meta"><span class="tag">US site</span><span class="tag">Factory Certified parts program; most parts.</span><a href="https://www.subzero-wolf.com/owners/factory-certified" rel="noopener noreferrer">Maker source ↗</a></p>
+  </div>
+</li><li class="entry">
+  <div class="num">05</div>
+  <div>
+    <h2><a href="https://support.magimix.com.au/hc/en-au/articles/33207549304978-How-long-are-spare-parts-available-for" rel="noopener noreferrer">Magimix</a></h2>
+    <p class="cov">Maker-stated availability period</p>
+    <p class="note">Magimix Australia&#x27;s help center says parts are available for up to 30 years for Food Processors, Cook Expert and blenders, and up to 10 years for Vision Toaster, Gelato Expert, Juice Expert and Le Micro.</p>
+    <p class="meta"><span class="tag">Australia</span><span class="tag">Food processors, Cook Expert and blenders; selected other products.</span><a href="https://support.magimix.com.au/hc/en-au/articles/33207549304978-How-long-are-spare-parts-available-for" rel="noopener noreferrer">Maker source ↗</a></p>
+  </div>
+</li><li class="entry">
+  <div class="num">06</div>
+  <div>
+    <h2><a href="https://www.tefal.com/repairability-page" rel="noopener noreferrer">Tefal</a></h2>
+    <p class="cov">Maker-stated availability period</p>
+    <p class="note">Tefal says its parts-availability commitment was extended from 10 to 15 years at a fair price for products launched in 2022 and products still in production. The page does not spell out one clock-start rule for every model.</p>
+    <p class="meta"><span class="tag">Europe</span><span class="tag">Products launched in 2022 and products still in production; fair-price commitment.</span><a href="https://www.tefal.com/repairability-page" rel="noopener noreferrer">Maker source ↗</a></p>
+  </div>
+</li>
+  </ol>
+  <div class="sections">
+    <section class="sec">
+      <div><span class="sec-k">01 &middot; Demand</span><h3>Why this list exists</h3></div>
+      <ul><li>10-year parts-availability discussion, r/TechNook, Nov 2026 (71 comments)<span class="src"><a href="https://www.reddit.com/r/TechNook/comments/1y5dcoz/should_manufacturers_be_required_to_keep/" rel="noopener noreferrer">Discussion ↗</a></span></li><li>Long-term appliance parts question, r/appliancerepair, Oct 2024<span class="src"><a href="https://www.reddit.com/r/appliancerepair/comments/1gbka1p/any_appliance_companies_provide_parts_more_than/" rel="noopener noreferrer">Discussion ↗</a></span></li><li>US brand parts-availability question, r/Appliances, Oct 2024<span class="src"><a href="https://www.reddit.com/r/Appliances/comments/1gb9anv/which-brands-have-the-most-available-parts-in-the/" rel="noopener noreferrer">Discussion ↗</a></span></li><li>Parts availability after a model stops selling, CHOICE community, Nov 2022<span class="src"><a href="https://choice.community/t/availability-of-appliance-replacement-parts-after-stop-selling-model/28423" rel="noopener noreferrer">Discussion ↗</a></span></li><li>Oven repair question after a part was said to be unavailable, CHOICE community, Apr 2025<span class="src"><a href="https://choice.community/t/repair-electrolux-oven/33161" rel="noopener noreferrer">Discussion ↗</a></span></li><li>Bosch parts availability question, r/appliancerepair, Aug 2025<span class="src"><a href="https://www.reddit.com/r/appliancerepair/comments/1n3tasw/bosch_availability_of_replacement_parts/" rel="noopener noreferrer">Discussion ↗</a></span></li></ul>
+    </section>
+    <section class="sec">
+      <div><span class="sec-k">02 &middot; Reading the terms</span><h3>These periods are not directly comparable</h3></div>
+      <ul>
+        <li><b>"At least"</b> states a minimum. <b>"Up to"</b> states a maximum. They are not equivalent promises.</li>
+        <li>The starting point differs by maker: some refer to the end of series production, some to when a product leaves the market, and some do not spell out one clock-start rule for each model.</li>
+        <li>Product categories and regions differ. Each entry keeps the maker's stated scope beside its statement; the list does not rank brands.</li>
+      </ul>
+    </section>
+    <section class="sec">
+      <div><span class="sec-k">03 &middot; Limits</span><h3>Availability is not current stock</h3></div>
+      <p>This page records statements on maker-owned support pages. It does not confirm that a particular part for a particular model is in stock today, compatible, affordable, or serviceable in your area. Check the exact model and part number with the maker before relying on a listed timeframe. Maker terms can change.</p>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div><b>Last checked 2026-12-29.</b> Statements summarize each maker's published pages; scope varies.</div>
+    <div>No paid placement or affiliate links. Spot an error? Tell us and we will recheck the source.</div>
+  </div>
+</footer>
+<script data-goatcounter="https://kzdirectories.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
